@@ -16,4 +16,3 @@ class SaleOrderAddressDatamodel(Datamodel):
     email = fields.Email()
     state_code = fields.Str()
     country_code = fields.Str(required=True)
-    external_id = fields.Str()
