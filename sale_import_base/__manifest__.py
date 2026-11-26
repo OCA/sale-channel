@@ -20,6 +20,8 @@
         "security/ir.model.access.csv",
         "security/ir_rule.xml",
         "data/sale_exception.xml",
+        "data/queue_job_channel.xml",
+        "data/queue_job_function.xml",
         "views/sale_channel_view.xml",
         "views/payment_provider_view.xml",
         "views/sale_import_payload.xml",
