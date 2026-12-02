@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-11-06 14:46+0000\n"
+"PO-Revision-Date: 2026-12-02 12:46+0000\n"
 "Last-Translator: mymage <stefano.consolaro@mymage.it>\n"
 "Language-Team: none\n"
 "Language: it\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_import_base
 #. odoo-python
@@ -229,7 +229,7 @@ msgstr "Allegato principale"
 #. module: sale_import_base
 #: model:res.groups,name:sale_import_base.group_sale_import_payload
 msgid "Manage Sale Payloads"
-msgstr "Gestione ricarico vendite"
+msgstr "Gestione contenuti vendite"
 
 #. module: sale_import_base
 #: model:ir.model.fields,field_description:sale_import_base.field_sale_import_payload__message_has_error
@@ -308,7 +308,7 @@ msgstr "Numero di messaggi con errore di consegna"
 #. module: sale_import_base
 #: model:ir.model.fields,field_description:sale_import_base.field_sale_channel_importer__payload_id
 msgid "Payload"
-msgstr "Carico"
+msgstr "Contenuto"
 
 #. module: sale_import_base
 #: model:ir.model,name:sale_import_base.model_payment_provider
@@ -374,7 +374,7 @@ msgstr "Parametri importa vendita"
 #: code:addons/sale_import_base/models/sale_channel_importer.py:0
 #, python-format
 msgid "Sale Order created from payload %s."
-msgstr "Ordine di vendita creato dal carico %s."
+msgstr "Ordine di vendita creato dal contenuto %s."
 
 #. module: sale_import_base
 #. odoo-python
@@ -395,7 +395,7 @@ msgstr ""
 #. module: sale_import_base
 #: model:ir.model,name:sale_import_base.model_sale_import_payload
 msgid "Sale Payload"
-msgstr "Carico vendita"
+msgstr "Contenuto vendita"
 
 #. module: sale_import_base
 #: model:ir.model,name:sale_import_base.model_sale_order
