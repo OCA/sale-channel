@@ -102,6 +102,7 @@ msgstr "Nom"
 #: model:ir.model.fields,field_description:sale_channel.field_sale_channel_owner__channel_ids
 #: model:ir.model.fields,field_description:sale_channel.field_sale_order__sale_channel_id
 #: model_terms:ir.ui.view,arch_db:sale_channel.sale_channel_view_form
+#: model_terms:ir.ui.view,arch_db:sale_channel.view_sales_order_filter_channel
 msgid "Sale Channel"
 msgstr "Canal de vente"
 

@@ -11,4 +11,22 @@
             </xpath>
         </field>
     </record>
+
+    <record id="view_sales_order_filter_channel" model="ir.ui.view">
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter" />
+        <field name="arch" type="xml">
+            <field name="team_id" position="after">
+                <field name="sale_channel_id" />
+            </field>
+            <filter name="salesperson" position="before">
+                <filter
+                    string="Sale Channel"
+                    name="sale_channel"
+                    domain="[]"
+                    context="{'group_by': 'sale_channel_id'}"
+                />
+            </filter>
+        </field>
+    </record>
 </odoo>
