@@ -221,6 +221,9 @@ class SaleChannelImporter(models.TransientModel):
             "product_id": product.id,
             "product_uom_qty": line_data["qty"],
             "price_unit": line_data["price_unit"],
+            # A technical price different from the unit price marks the price
+            # as set by hand: Odoo keeps it when the quantity changes
+            "technical_price_unit": 0.0 if line_data["price_unit"] else 1.0,
             "discount": line_data.get("discount"),
             "order_id": sale_order.id,
         }

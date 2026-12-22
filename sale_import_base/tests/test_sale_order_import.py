@@ -283,6 +283,19 @@ class TestSaleOrderImport(SaleImportCase):
             self.assertEqual(payload.state, "fail")
             self.assertIn("ValidationError", payload.state_info)
 
+    def test_imported_price_kept(self):
+        """Changing the quantity does not reset the imported prices"""
+        vals = self.get_payload_vals("all")
+        vals["data_str"]["lines"][1]["price_unit"] = 0
+        self._helper_create_payload(vals)
+        lines = self.get_created_sales().order_line
+        for product, price in ((self.product_a, 100), (self.product_b, 0)):
+            line = lines.filtered(
+                lambda line, product=product: line.product_id == product
+            )
+            line.product_uom_qty += 1
+            self.assertEqual(line.price_unit, price)
+
     def test_pricelist_from_channel(self):
         self.sale_channel_ebay.pricelist_id = self.pricelist
         vals = self.get_payload_vals("all")
