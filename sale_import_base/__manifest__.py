@@ -29,6 +29,6 @@
     "demo": ["demo/demo.xml"],
     "installable": True,
     "external_dependencies": {
-        "python": ["extendable_pydantic", "openupgradelib"],
+        "python": ["extendable_pydantic"],
     },
 }
