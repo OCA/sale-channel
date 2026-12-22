@@ -389,6 +389,10 @@ format.</p>
 <h1><a class="toc-backref" href="#toc-entry-1">Usage</a></h1>
 <p>Use the batch_process_imports method which requires a list of dicts as
 input and returns a list of job ids.</p>
+<p>To process a payload at once instead of in a job, create it with the
+context key <tt class="docutils literal">sale_import_no_delay</tt>: the sale order is created in the
+same transaction, errors are raised to the caller and the payload keeps
+the created order.</p>
 </div>
 <div class="section" id="bug-tracker">
 <h1><a class="toc-backref" href="#toc-entry-2">Bug Tracker</a></h1>

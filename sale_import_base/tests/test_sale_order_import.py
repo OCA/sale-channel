@@ -2,9 +2,13 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
 
 import datetime
+import json
 from unittest import mock
 
+from odoo.exceptions import ValidationError
 from odoo.tests import tagged
+
+from odoo.addons.queue_job.tests.common import trap_jobs
 
 from .common_sale_order_import import SaleImportCase
 
@@ -352,6 +356,40 @@ class TestSaleOrderImport(SaleImportCase):
         payload = self._helper_create_payload(self.get_payload_vals("invalid"))
         self.assertEqual(payload.state, "fail")
         self.assertIn("ValidationError", payload.state_info)
+
+    def _create_payload_with_context(self, vals, **context):
+        vals["data_str"] = json.dumps(vals["data_str"])
+        payload_model = self.env["sale.import.payload"].sudo()
+        return payload_model.with_context(
+            test_queue_job_no_delay=False, **context
+        ).create(vals)
+
+    def test_asynchronous_mode(self):
+        """By default the payload is processed by a job"""
+        with trap_jobs() as trap:
+            payload = self._create_payload_with_context(self.get_payload_vals("all"))
+            trap.assert_jobs_count(1, only=payload.process)
+        self.assertEqual(payload.state, "pending")
+        self.assertFalse(self.get_created_sales())
+
+    def test_synchronous_mode(self):
+        """With sale_import_no_delay the sale order is created at once"""
+        with trap_jobs() as trap:
+            payload = self._create_payload_with_context(
+                self.get_payload_vals("all"), sale_import_no_delay=True
+            )
+            trap.assert_jobs_count(0)
+        self.assertEqual(payload.state, "done")
+        self.assertTrue(payload.sale_order_id)
+        self.assertEqual(payload.sale_order_id, self.get_created_sales())
+
+    def test_synchronous_mode_error(self):
+        """With sale_import_no_delay the errors are raised to the caller"""
+        vals = self.get_payload_vals("all")
+        vals["data_str"]["lines"][0]["product_code"] = "doesn't exist"
+        with self.assertRaisesRegex(ValidationError, "No active product found"):
+            self._create_payload_with_context(vals, sale_import_no_delay=True)
+        self.assertFalse(self.get_created_sales())
 
     def test_vaccuum(self):
         payload = self._helper_create_payload(self.get_payload_vals("all"))
