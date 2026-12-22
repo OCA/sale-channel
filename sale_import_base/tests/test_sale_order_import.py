@@ -221,7 +221,11 @@ class TestSaleOrderImport(SaleImportCase):
 
         exception_rule = self.env.ref("sale_import_base.exc_wrong_total_amount")
         exception_rule.sudo().write({"active": True})
-        triggered_exceptions = sale.detect_exceptions()
+        # base_exception rolls back the transaction when it detects a new
+        # exception, unless the record is allowed to keep it
+        triggered_exceptions = sale.with_context(
+            base_exception_no_rollback={sale._name: sale.ids}
+        ).detect_exceptions()
         self.assertIn(exception_rule.id, triggered_exceptions)
 
     def test_correct_amounts(self):
