@@ -59,7 +59,7 @@ class TestSaleOrderImport(SaleImportCase):
         self.sale_channel_ebay.internal_naming_method = "name"
         self._helper_create_payload(self.get_payload_vals("minimum"))
         # native name is S + padding length 5 (e.g. S00001)
-        self.assertTrue(self.get_created_sales().name.startswith("S"))
+        self.assertRegex(self.get_created_sales().name, r"^S\d{5}$")
 
     def test_create_partner(self):
         """
